@@ -56,8 +56,11 @@ export default function Home() {
     <main>
       <nav className="nav">
         <a className="logo" href="#">
-          <span>R</span>
-          <b>RestoFlow</b>
+          <span>U</span>
+          <div>
+            <b>UÇSER</b>
+            <small>Akıllı Restoran Sistemleri</small>
+          </div>
         </a>
         <div>
           <a href="#ozellikler">Özellikler</a>
@@ -119,8 +122,8 @@ export default function Home() {
           </h2>
         </div>
         <p>
-          RestoFlow ön salon, mutfak ve arka ofisi gerçek zamanlı bağlar.
-          Sipariş girildiği anda mutfak haberdar olur, stok güncellenir ve hesap
+          UÇSER ön salon, mutfak ve arka ofisi gerçek zamanlı bağlar. Sipariş
+          girildiği anda mutfak haberdar olur, stok güncellenir ve hesap
           otomatik oluşur.
         </p>
       </section>
@@ -237,7 +240,7 @@ export default function Home() {
       </section>
       <section className="intelligence">
         <div>
-          <small>RESTOFLOW AI</small>
+          <small>UÇSER AI</small>
           <h2>
             Sadece göstermez.
             <br />
@@ -340,7 +343,7 @@ export default function Home() {
         <article className="priceCard">
           <header>
             <div>
-              <small>RESTOFLOW BAŞLANGIÇ</small>
+              <small>UÇSER BAŞLANGIÇ</small>
               <h3>Tek Şube Paketi</h3>
             </div>
             <span>En çok tercih edilen</span>
@@ -412,7 +415,7 @@ export default function Home() {
               "Tek şube lisansı, kurulum, masa ve ürün tanımları için başlangıç yapılandırması, yönetici ve garson ekranları ile temel kullanıcı eğitimi dahildir.",
             ],
             [
-              "RestoFlow hangi cihazlarda çalışır?",
+              "UÇSER hangi cihazlarda çalışır?",
               "Windows bilgisayar, tablet ve telefonlarda çalışır. Garson ekranı mobil kullanıma özel hazırlanmıştır.",
             ],
             [
@@ -450,7 +453,7 @@ export default function Home() {
             <br />
             Daha akıllı işletme.
           </h2>
-          <p>RestoFlow’u işletmenize özel canlı demoda keşfedin.</p>
+          <p>UÇSER'i işletmenize özel canlı demoda keşfedin.</p>
         </div>
         <form onSubmit={(e) => e.preventDefault()}>
           <input placeholder="Adınız" />
@@ -462,16 +465,19 @@ export default function Home() {
       </section>
       <footer className="footer">
         <a className="logo">
-          <span>R</span>
-          <b>RestoFlow</b>
+          <span>U</span>
+          <div>
+            <b>UÇSER</b>
+            <small>Akıllı Restoran Sistemleri</small>
+          </div>
         </a>
-        <p>Restoranınızın akıllı işletim sistemi.</p>
+        <p>Siparişten Kâra, Tek Sistem.</p>
         <div>
           <a href="#ozellikler">Özellikler</a>
           <a href="#moduller">Modüller</a>
           <a href="#sss">SSS</a>
         </div>
-        <small>© 2026 RestoFlow. Tüm hakları saklıdır.</small>
+        <small>© 2026 UÇSER. Tüm hakları saklıdır.</small>
       </footer>
     </main>
   );

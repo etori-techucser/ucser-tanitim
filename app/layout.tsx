@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import "./globals.css";
 export const metadata: Metadata = {
-  title: "RestoFlow — Restoranınızın Akıllı İşletim Sistemi",
+  title: "UÇSER — Akıllı Restoran Sistemleri",
   description:
-    "Masa, sipariş, mutfak, stok, kasa ve personel yönetimini tek sistemde birleştirin.",
+    "Siparişten Kâra, Tek Sistem. Masa, sipariş, mutfak, stok, kasa ve personel yönetimini tek sistemde birleştirin.",
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (

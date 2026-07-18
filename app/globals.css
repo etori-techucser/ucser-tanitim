@@ -52,6 +52,19 @@ a {
   color: var(--green);
   font: 800 21px Georgia;
 }
+.logo > div {
+  display: flex;
+  flex-direction: column;
+}
+.logo > div small {
+  font-size: 7px;
+  letter-spacing: 0.45px;
+  color: #718078;
+  font-weight: 500;
+}
+.footer .logo > div small {
+  color: #8fa69b;
+}
 .nav > div {
   display: flex;
   gap: 28px;
