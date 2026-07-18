@@ -1,6 +1,6 @@
 "use client";
 
-import { type FormEvent, useState } from "react";
+import { type CSSProperties, type FormEvent, useState } from "react";
 
 type PreviewMode = "manager" | "waiter" | "kitchen";
 
@@ -386,6 +386,72 @@ export default function Home() {
               <small>Şüpheli işlem uyarısı</small>
             </span>
           </div>
+        </div>
+      </section>
+
+      <section className="pulseSection section" aria-labelledby="pulse-title">
+        <div className="pulseIntro">
+          <span className="kicker">CANLI İŞLETME NABZI</span>
+          <h2 id="pulse-title">Rakamlar konuşur. UÇSER ne söylediğini gösterir.</h2>
+          <p>
+            Cirodan hazırlık hızına, stok riskinden masa dönüşüne kadar önemli
+            göstergeler tek bakışta anlaşılır hale gelir.
+          </p>
+          <a href="#demo">Kendi verinizle deneyin <span>→</span></a>
+        </div>
+
+        <div className="pulseBento">
+          <article className="revenuePulse">
+            <header>
+              <span><i /> CANLI CİRO</span>
+              <small>SON 7 GÜN</small>
+            </header>
+            <div className="revenueValue">
+              <div><small>BU HAFTA</small><strong>₺124.850</strong></div>
+              <em>↗ %18,4</em>
+            </div>
+            <div className="revenueChart" aria-label="Son yedi günlük yükselen ciro grafiği">
+              {[38, 52, 46, 66, 58, 78, 92].map((height, index) => (
+                <span key={index} style={{ "--bar": `${height}%` } as CSSProperties}>
+                  <i />
+                  <small>{["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"][index]}</small>
+                </span>
+              ))}
+            </div>
+          </article>
+
+          <article className="speedMetric">
+            <span>ORTALAMA HAZIRLIK</span>
+            <strong>08:42</strong>
+            <div><i style={{ width: "82%" }} /></div>
+            <p><b>34 sn daha hızlı</b> · geçen haftaya göre</p>
+          </article>
+
+          <article className="teamMetric">
+            <header>
+              <span>EKİP ÇEVRİMİÇİ</span>
+              <b>12 / 14</b>
+            </header>
+            <div className="teamFaces" aria-label="Çevrimiçi ekip üyeleri">
+              {["AY", "ED", "MK", "SA", "BÇ"].map((name) => <i key={name}>{name}</i>)}
+              <em>+7</em>
+            </div>
+            <small>Salon, mutfak ve kasa senkronize</small>
+          </article>
+
+          <article className="insightMetric">
+            <span>✦ UÇSER AI ÖNERİSİ</span>
+            <p>Hafta sonu yoğunluğu için dana eti siparişini <b>%12 artırın.</b></p>
+            <a href="#yapay-zeka">Öngörüyü incele <b>↗</b></a>
+          </article>
+        </div>
+      </section>
+
+      <section className="ecosystemStrip" aria-label="UÇSER çalışma ekosistemi">
+        <span>TEK EKOSİSTEM</span>
+        <div>
+          <b>Windows</b><i>×</i><b>Garson Cep</b><i>×</i><b>Mutfak KDS</b><i>×</i>
+          <b>QR Menü</b><i>×</i><b>POS</b><i>×</i><b>E-Fatura</b><i>×</i><b>WhatsApp</b>
         </div>
       </section>
 
