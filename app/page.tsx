@@ -131,6 +131,7 @@ export default function Home() {
         <div className="heroNoise" />
         <div className="heroOrb orbOne" />
         <div className="heroOrb orbTwo" />
+        <span className="heroEdition">UÇSER / RESTAURANT OS / 2026</span>
         <div className="heroCopy">
           <div className="statusPill">
             <i /> Restoranınız için tek işletim sistemi
@@ -172,6 +173,14 @@ export default function Home() {
         ].map((item) => (
           <b key={item}>{item}</b>
         ))}
+      </section>
+
+      <section className="motionRibbon" aria-label="UÇSER sistem özellikleri">
+        <div>
+          {["CANLI SİPARİŞ", "AKILLI STOK", "MUTFAK KDS", "KÂRLILIK", "GARSON CEP", "ÇOKLU ŞUBE", "CANLI SİPARİŞ", "AKILLI STOK", "MUTFAK KDS", "KÂRLILIK", "GARSON CEP", "ÇOKLU ŞUBE"].map((item, index) => (
+            <span key={`${item}-${index}`}><i>✦</i>{item}</span>
+          ))}
+        </div>
       </section>
 
       <section className="showcase section" id="ornekler">
@@ -256,6 +265,42 @@ export default function Home() {
               <p>{module[2]}</p>
             </article>
           ))}
+        </div>
+      </section>
+
+      <section className="cinematicSection">
+        <img
+          src="/restaurant-operations-v2.png"
+          alt="Tablet kullanan garson ve çalışan mutfak ekibi bulunan modern restoran"
+          loading="lazy"
+        />
+        <div className="cinematicShade" />
+        <div className="cinematicCopy">
+          <span className="kicker light">SAHADA HIZLI · ARKADA KUSURSUZ</span>
+          <h2>Teknoloji görünmez olur. Hizmet kalitesi görünür.</h2>
+          <p>
+            UÇSER ekibinizin işini zorlaştırmaz; doğru bilgiyi doğru anda
+            gösterir. Misafir deneyimi akıcı kalırken operasyon arka planda
+            kusursuz ilerler.
+          </p>
+          <a href="#demo">Restoranınız için görün <span>→</span></a>
+        </div>
+        <div className="cinematicSignals">
+          <article className="signalOne">
+            <i>✓</i>
+            <span><small>MUTFAK</small><b>Masa 12 siparişi hazır</b></span>
+            <em>ŞİMDİ</em>
+          </article>
+          <article className="signalTwo">
+            <i>03:42</i>
+            <span><small>ORTALAMA HAZIRLIK</small><b>Hedefin 28 sn altında</b></span>
+            <em>↗</em>
+          </article>
+          <article className="signalThree">
+            <i>✦</i>
+            <span><small>UÇSER AI</small><b>Yarın için satın alma hazır</b></span>
+            <em>12 ürün</em>
+          </article>
         </div>
       </section>
 
