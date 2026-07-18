@@ -63,6 +63,7 @@ export default function Home() {
           <a href="#ozellikler">Özellikler</a>
           <a href="#nasil">Nasıl çalışır?</a>
           <a href="#moduller">Modüller</a>
+          <a href="#fiyat">Fiyat</a>
           <a href="#sss">SSS</a>
         </div>
         <a className="navCta" href="#demo">
@@ -81,9 +82,10 @@ export default function Home() {
             <em>kontrol merkezi.</em>
           </h1>
           <p>
-            Masa, sipariş, mutfak, stok, kasa ve personel yönetimini tek akıllı
-            sistemde birleştirin. Daha hızlı servis, daha az israf, daha yüksek
-            kâr.
+            Masa ve garson uygulamasından mutfak ekranına; reçeteli stoktan
+            kasa, personel ve müşteri takibine kadar tüm restoran operasyonunu
+            tek merkezden yönetin. Daha hızlı servis, daha az israf ve
+            ölçülebilir kârlılık için tasarlandı.
           </p>
           <div className="heroActions">
             <a href="#demo">
@@ -315,6 +317,85 @@ export default function Home() {
           ))}
         </div>
       </section>
+      <section className="pricing" id="fiyat">
+        <div className="pricingIntro">
+          <small>ŞEFFAF FİYATLANDIRMA</small>
+          <h2>
+            Restoranınızı tek yatırımla
+            <br /> dijitalleştirin.
+          </h2>
+          <p>
+            Başlangıç paketi, tek şubeli restoran ve kafelerin günlük
+            operasyonunu eksiksiz yönetebilmesi için hazırlandı. Gizli modül
+            ücreti olmadan temel kurulum, eğitim ve işletmenize özel ayarlar
+            birlikte sunulur.
+          </p>
+          <div className="priceAssurance">
+            <span>✓ Tek seferlik kurulum</span>
+            <span>✓ İşletmeye özel yapılandırma</span>
+            <span>✓ Başlangıç eğitimi</span>
+            <span>✓ Verileriniz size ait</span>
+          </div>
+        </div>
+        <article className="priceCard">
+          <header>
+            <div>
+              <small>RESTOFLOW BAŞLANGIÇ</small>
+              <h3>Tek Şube Paketi</h3>
+            </div>
+            <span>En çok tercih edilen</span>
+          </header>
+          <div className="price">
+            <strong>7.000</strong>
+            <div>
+              <b>TL</b>
+              <small>tek seferlik</small>
+            </div>
+          </div>
+          <p>
+            Bir restoran veya kafe için lisans, kurulum ve başlangıç desteği.
+          </p>
+          <ul>
+            <li>Masa, sipariş ve garson mobil uygulaması</li>
+            <li>Mutfak ekranı ve dijital sıra sistemi</li>
+            <li>Ürün, stok, reçete, SKT ve fire takibi</li>
+            <li>Kasa, hesap, fatura ve temel raporlar</li>
+            <li>Rezervasyon, müşteri ve kampanya yönetimi</li>
+            <li>Personel, vardiya, yetki ve IP kayıtları</li>
+            <li>Windows, tablet ve telefon kullanımı</li>
+            <li>Kurulum ve başlangıç kullanıcı eğitimi</li>
+          </ul>
+          <a href="#demo">7.000 TL paket için görüşelim →</a>
+          <small className="priceNote">
+            POS cihazı, e-fatura, WhatsApp Business ve özel banka
+            entegrasyonları ayrıca fiyatlandırılır. Fiyata KDV dahil değildir.
+          </small>
+        </article>
+      </section>
+      <section className="packageCompare">
+        <div>
+          <small>İHTİYACINIZ BÜYÜRSE</small>
+          <h2>İşletmenizle birlikte büyür.</h2>
+        </div>
+        <article>
+          <span>01</span>
+          <h3>Başlangıç</h3>
+          <p>Tek şube, temel restoran operasyonu ve hızlı kurulum.</p>
+          <b>7.000 TL</b>
+        </article>
+        <article>
+          <span>02</span>
+          <h3>Profesyonel</h3>
+          <p>Gelişmiş maliyet, tedarikçi, otomasyon ve özel entegrasyonlar.</p>
+          <b>İhtiyaca özel</b>
+        </article>
+        <article>
+          <span>03</span>
+          <h3>Çoklu Şube</h3>
+          <p>Merkezi yönetim, şube karşılaştırması ve ortak müşteri sistemi.</p>
+          <b>Teklif alın</b>
+        </article>
+      </section>
       <section className="faq" id="sss">
         <div>
           <small>SIK SORULANLAR</small>
@@ -326,6 +407,10 @@ export default function Home() {
         </div>
         <div>
           {[
+            [
+              "7.000 TL fiyata neler dahil?",
+              "Tek şube lisansı, kurulum, masa ve ürün tanımları için başlangıç yapılandırması, yönetici ve garson ekranları ile temel kullanıcı eğitimi dahildir.",
+            ],
             [
               "RestoFlow hangi cihazlarda çalışır?",
               "Windows bilgisayar, tablet ve telefonlarda çalışır. Garson ekranı mobil kullanıma özel hazırlanmıştır.",

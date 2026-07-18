@@ -700,6 +700,174 @@ a {
   gap: 100px;
   align-items: center;
 }
+.pricing {
+  padding: 115px 8vw;
+  background: #f0f3ec;
+  display: grid;
+  grid-template-columns: 0.85fr 1fr;
+  gap: 90px;
+  align-items: center;
+}
+.pricingIntro > small,
+.packageCompare > div small {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #608071;
+}
+.pricingIntro h2 {
+  font: 47px/1.08 Georgia;
+  margin: 14px 0;
+}
+.pricingIntro > p {
+  color: var(--muted);
+  line-height: 1.75;
+}
+.priceAssurance {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 11px;
+  margin-top: 25px;
+}
+.priceAssurance span {
+  font-size: 11px;
+  color: #405e4f;
+}
+.priceCard {
+  background: #fff;
+  border: 1px solid #cad8cb;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 24px 60px #173f3020;
+  position: relative;
+  overflow: hidden;
+}
+.priceCard:before {
+  content: "";
+  height: 5px;
+  position: absolute;
+  inset: 0 0 auto;
+  background: linear-gradient(90deg, var(--lime), #67aa72);
+}
+.priceCard > header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.priceCard header small {
+  font-size: 9px;
+  color: #638071;
+  letter-spacing: 1.4px;
+}
+.priceCard h3 {
+  font: 24px Georgia;
+  margin: 5px 0;
+}
+.priceCard header > span {
+  background: #e8f3df;
+  color: #467550;
+  padding: 6px 9px;
+  border-radius: 15px;
+  font-size: 9px;
+}
+.price {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 25px 0 8px;
+}
+.price > strong {
+  font: 60px/1 Georgia;
+  color: var(--green);
+  letter-spacing: -2px;
+}
+.price > div {
+  display: flex;
+  flex-direction: column;
+}
+.price > div b {
+  font-size: 17px;
+}
+.price > div small {
+  color: var(--muted);
+  font-size: 9px;
+}
+.priceCard > p {
+  color: var(--muted);
+  font-size: 12px;
+}
+.priceCard ul {
+  list-style: none;
+  padding: 15px 0;
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+.priceCard li {
+  padding: 7px 0;
+  font-size: 11px;
+}
+.priceCard li:before {
+  content: "✓";
+  color: #558c59;
+  font-weight: bold;
+  margin-right: 9px;
+}
+.priceCard > a {
+  display: block;
+  text-align: center;
+  background: var(--green);
+  color: #fff;
+  padding: 14px;
+  border-radius: 9px;
+  font-weight: 800;
+  font-size: 12px;
+}
+.priceNote {
+  display: block;
+  color: #85918b;
+  font-size: 8px;
+  line-height: 1.55;
+  text-align: center;
+  margin-top: 12px;
+}
+.packageCompare {
+  padding: 70px 8vw 105px;
+  background: #f0f3ec;
+  display: grid;
+  grid-template-columns: 1.2fr repeat(3, 1fr);
+  gap: 12px;
+}
+.packageCompare > div {
+  padding-right: 35px;
+}
+.packageCompare > div h2 {
+  font: 30px Georgia;
+}
+.packageCompare article {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+.packageCompare article > span {
+  font-size: 9px;
+  color: #829089;
+}
+.packageCompare h3 {
+  font: 20px Georgia;
+  margin: 14px 0 5px;
+}
+.packageCompare article p {
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1.55;
+  min-height: 55px;
+}
+.packageCompare article b {
+  margin-top: auto;
+  color: var(--green);
+}
 .security p {
   color: var(--muted);
   line-height: 1.7;
@@ -864,6 +1032,7 @@ a {
   .flow,
   .intelligence,
   .security,
+  .pricing,
   .faq,
   .cta {
     grid-template-columns: 1fr;
@@ -871,6 +1040,12 @@ a {
   }
   .modules > div {
     grid-template-columns: repeat(3, 1fr);
+  }
+  .packageCompare {
+    grid-template-columns: 1fr 1fr;
+  }
+  .packageCompare > div {
+    grid-column: 1/-1;
   }
 }
 @media (max-width: 700px) {
@@ -918,6 +1093,7 @@ a {
   .flow,
   .intelligence,
   .security,
+  .pricing,
   .faq {
     padding: 70px 22px;
   }
@@ -952,5 +1128,27 @@ a {
   }
   .footer > small {
     grid-column: auto;
+  }
+  .pricing {
+    padding: 75px 22px;
+  }
+  .pricingIntro h2 {
+    font-size: 36px;
+  }
+  .priceAssurance {
+    grid-template-columns: 1fr;
+  }
+  .price > strong {
+    font-size: 50px;
+  }
+  .packageCompare {
+    grid-template-columns: 1fr;
+    padding: 55px 22px;
+  }
+  .packageCompare > div {
+    grid-column: auto;
+  }
+  .packageCompare article p {
+    min-height: 0;
   }
 }
