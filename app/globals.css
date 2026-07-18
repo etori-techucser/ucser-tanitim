@@ -976,7 +976,7 @@ a {
   display: grid;
   gap: 9px;
 }
-.cta input {
+.cta input:not([type="checkbox"]) {
   border: 1px solid #ffffff25;
   background: #ffffff0b;
   color: #fff;
@@ -990,11 +990,43 @@ a {
   padding: 13px;
   border-radius: 8px;
   font-weight: bold;
+  cursor: pointer;
+}
+.cta button:disabled {
+  cursor: wait;
+  opacity: 0.72;
+}
+.cta .formHoney {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.formConsent {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: #b9ccc3;
+  font-size: 11px;
+  line-height: 1.45;
+  cursor: pointer;
+}
+.formConsent input {
+  margin-top: 2px;
+  accent-color: var(--lime);
 }
 .cta form small {
   text-align: center;
   color: #91aa9f;
   letter-spacing: 0;
+}
+.cta form small.sent {
+  color: var(--lime);
+}
+.cta form small.error {
+  color: #ffb4a8;
 }
 .footer {
   background: #091f17;

@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { type FormEvent, useState } from "react";
 const features = [
   [
     "▦",
@@ -52,6 +52,48 @@ const modules = [
 ];
 export default function Home() {
   const [faq, setFaq] = useState(0);
+  const [formStatus, setFormStatus] = useState<
+    "idle" | "sending" | "sent" | "error"
+  >("idle");
+
+  async function handleDemoSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+
+    if (formData.get("_honey")) {
+      setFormStatus("sent");
+      form.reset();
+      return;
+    }
+
+    formData.set("_subject", "UÇSER — Yeni demo talebi");
+    formData.set("_template", "table");
+    formData.set("_url", window.location.href);
+
+    setFormStatus("sending");
+    try {
+      const response = await fetch(
+        "https://formsubmit.co/ajax/techucser@gmail.com",
+        {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: formData,
+        },
+      );
+
+      if (!response.ok) throw new Error("Başvuru gönderilemedi");
+      const result = (await response.json()) as { success?: boolean | string };
+      if (result.success !== true && result.success !== "true") {
+        throw new Error("Başvuru gönderilemedi");
+      }
+
+      form.reset();
+      setFormStatus("sent");
+    } catch {
+      setFormStatus("error");
+    }
+  }
   return (
     <main>
       <nav className="nav">
@@ -455,12 +497,68 @@ export default function Home() {
           </h2>
           <p>UÇSER'i işletmenize özel canlı demoda keşfedin.</p>
         </div>
-        <form onSubmit={(e) => e.preventDefault()}>
-          <input placeholder="Adınız" />
-          <input placeholder="Restoran adı" />
-          <input placeholder="Telefon numarası" />
-          <button>Demo talebi gönder →</button>
-          <small>Talebiniz sonrasında sizinle iletişime geçilir.</small>
+        <form onSubmit={handleDemoSubmit}>
+          <input
+            name="Ad Soyad"
+            autoComplete="name"
+            placeholder="Adınız ve soyadınız"
+            maxLength={80}
+            required
+          />
+          <input
+            name="Restoran"
+            autoComplete="organization"
+            placeholder="Restoran adı"
+            maxLength={100}
+            required
+          />
+          <input
+            name="Telefon"
+            type="tel"
+            autoComplete="tel"
+            inputMode="tel"
+            placeholder="Telefon numarası"
+            pattern="[0-9+() -]{7,20}"
+            maxLength={20}
+            required
+          />
+          <input
+            name="E-posta"
+            type="email"
+            autoComplete="email"
+            placeholder="E-posta adresi"
+            maxLength={120}
+          />
+          <input
+            className="formHoney"
+            name="_honey"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+          />
+          <label className="formConsent">
+            <input name="İletişim izni" type="checkbox" value="Onaylandı" required />
+            <span>
+              Bilgilerimin demo görüşmesi amacıyla kullanılmasını kabul
+              ediyorum.
+            </span>
+          </label>
+          <button disabled={formStatus === "sending"}>
+            {formStatus === "sending"
+              ? "Gönderiliyor…"
+              : "Demo talebi gönder →"}
+          </button>
+          <small
+            className={`formMessage ${formStatus}`}
+            role="status"
+            aria-live="polite"
+          >
+            {formStatus === "sent"
+              ? "Talebiniz alındı. En kısa sürede sizinle iletişime geçeceğiz."
+              : formStatus === "error"
+                ? "Gönderim sırasında sorun oluştu. Lütfen tekrar deneyin."
+                : "Talebiniz doğrudan UÇSER ekibine iletilir."}
+          </small>
         </form>
       </section>
       <footer className="footer">
@@ -487,7 +585,7 @@ function DashboardMock() {
     <div className="dashWrap">
       <div className="dash">
         <aside>
-          <div className="miniLogo">R</div>
+          <div className="miniLogo">U</div>
           {["⌂", "▦", "◫", "♨", "□", "✦", "₺"].map((x, i) => (
             <i className={i === 0 ? "on" : ""} key={i}>
               {x}
